@@ -73,7 +73,15 @@
     <div class="cta">
       <a class="btn btn-primary" href="https://t.me/PulseScoutAI_bot">🤖 Live RSI Alerts (@PulseScoutAI_bot)</a>
       <a class="btn btn-sec" href="https://t.me/PulseScoutDeals">📢 @PulseScoutDeals Channel</a>
-      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Pro Python Toolkits</a>
+      <a class="btn btn-amber" href="https://techteamster5.gumroad.com/l/hghwxz">🛡️ AlphaShield Pro ($16)</a>
+    </div>
+    <div class="card" style="margin-top:24px;border-color:#065f46;">
+      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Get the Free Offline Risk Kit &amp; Weekly 4H Setups</h3>
+      <form onsubmit="return subLead(event,'dca')" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="subEmail" type="email" required placeholder="you@domain.com" style="flex:1;min-width:200px;margin-top:0;">
+        <button type="submit" class="btn btn-primary" style="border:none;cursor:pointer;">Unlock Free Kit →</button>
+      </form>
+      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
     </div>
   </main>
   <footer>PulseScout AI • Educational simulations only. Not financial advice.</footer>
@@ -99,6 +107,17 @@ function sim(){
   document.getElementById('rows').innerHTML = html;
 }
 sim();
+async function subLead(ev,src){
+  ev.preventDefault();
+  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
+  msg.textContent='Unlocking...';
+  try{
+    const r=await fetch('https://92-5-11-86.sslip.io/public/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
+    const d=await r.json();
+    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
+  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
+  return false;
+}
 </script>
 </body>
 </html>

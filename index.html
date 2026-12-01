@@ -103,6 +103,37 @@
         Autonomous Python 75%+ Price-Drop Hunter (with Telegram webhook alerts) + Arbitrage Flip ROI Calculator.<br>
         <a href="https://techteamster5.gumroad.com/l/sfrjh" style="color:var(--blue);">Download DealSniper Pro →</a>
       </div>
+
+      <div class="kit-item">
+        <b style="color:#c084fc;">🛡️ AlphaShield Pro Suite ($16 — New!)</b><br>
+        Offline HTML5 Fee-Adjusted Liquidation, 3-Target Scale-Out Sizer &amp; LocalStorage Trade Journal + Python 4H ATR(14) Scanner.<br>
+        <a href="https://techteamster5.gumroad.com/l/hghwxz" style="color:#c084fc;">Download AlphaShield Pro →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:0;margin-bottom:34px;">
+    <div class="card" style="border-color:#065f46;">
+      <h3 style="color:var(--accent);margin-top:0;">📩 Free 4H RSI &amp; Liquidation Cheat Sheet + Weekly Setups</h3>
+      <p style="color:var(--muted);font-size:14px;margin-top:0;">Drop your email to unlock the instant $0 offline risk calculator &amp; receive high-signal weekly 4H quant setups (zero spam).</p>
+      <form id="subForm" onsubmit="return subLead(event)" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <input id="subEmail" type="email" required placeholder="you@domain.com" style="flex:1;min-width:210px;margin-top:0;">
+        <button type="submit" class="calc-btn" style="width:auto;margin-top:0;padding:11px 20px;">Unlock Free Kit →</button>
+      </form>
+      <div id="subMsg" style="margin-top:10px;font-size:13px;color:var(--blue);"></div>
+    </div>
+
+    <div class="card" style="border-color:#1e3a8a;">
+      <h3 style="color:var(--blue);margin-top:0;">🔌 Developer B2B &amp; Quant APIs (RapidAPI Hub)</h3>
+      <p style="color:var(--muted);font-size:13px;margin-top:0;">Building SaaS, AI agents, or trading bots? Plug into our Frankfurt low-latency APIs (100 free calls/mo):</p>
+      <div style="font-size:13px;line-height:1.85;">
+        • <a href="https://rapidapi.com/IvanPtrov/api/eu-vat-vies-iban-and-business-id-validator" style="color:var(--accent);">EU VAT (VIES), IBAN &amp; BG EIK Validator API</a><br>
+        • <a href="https://rapidapi.com/IvanPtrov/api/disposable-email-mx-and-b2b-lead-verifier" style="color:var(--accent);">Disposable Email, MX &amp; B2B Lead Verifier API</a><br>
+        • <a href="https://rapidapi.com/IvanPtrov/api/webpage-to-clean-markdown-for-ai-and-rag" style="color:var(--blue);">Webpage to Clean Markdown for AI &amp; RAG API</a><br>
+        • <a href="https://rapidapi.com/IvanPtrov/api/ssl-certificate-dns-and-security-headers-auditor" style="color:var(--blue);">SSL, SPF/DMARC &amp; Security Headers Auditor API</a><br>
+        • <a href="https://rapidapi.com/IvanPtrov/api/crypto-quant-rsi-atr-and-fee-liquidation-engine" style="color:var(--amber);">Crypto Quant RSI, ATR &amp; Fee Liquidation API</a><br>
+        • <a href="https://rapidapi.com/IvanPtrov/api/pc-game-price-drops-and-steam-deals-feed" style="color:var(--amber);">PC Game Price Drops &amp; Steam Deals Feed API</a>
+      </div>
     </div>
   </section>
 
@@ -124,6 +155,27 @@ function c(){
     `Optimal Position Size: <b>$${pos.toFixed(2)}</b> (<b>${u.toFixed(4)}</b> units • ${lev}x equity)`;
 }
 c();
+async function subLead(ev){
+  ev.preventDefault();
+  const el = document.getElementById('subEmail'), msg = document.getElementById('subMsg');
+  msg.textContent = 'Unlocking...';
+  try {
+    const r = await fetch('https://92-5-11-86.sslip.io/public/subscribe', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({email: el.value.trim(), source: 'index'})
+    });
+    const d = await r.json();
+    if(r.ok && d.ok){
+      msg.innerHTML = `✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`;
+      el.value = '';
+    } else {
+      msg.textContent = d.detail || 'Could not subscribe. Please check your email.';
+    }
+  } catch(err){
+    msg.innerHTML = 'Instant fallback: <a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Get Free Kit on Gumroad →</a>';
+  }
+  return false;
+}
 </script>
 </body>
 </html>
