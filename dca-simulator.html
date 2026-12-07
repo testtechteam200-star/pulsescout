@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crypto &amp; ETF DCA vs Lump-Sum Compound Simulator | PulseScout AI</title>
 <meta name="description" content="Compare recurring Dollar-Cost Averaging (DCA) vs Lump-Sum compounding over time with zero tracking in your browser.">
+<link rel="canonical" href="https://pulsescout.eu/dca-simulator.html">
+<meta property="og:url" content="https://pulsescout.eu/dca-simulator.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DCA vs Lump-Sum Compound Simulator | PulseScout AI">
 <meta property="og:description" content="Simulate monthly DCA contributions vs lump-sum compounding with year-by-year breakdowns.">
-<meta property="og:image" content="https://testtechteam200-star.github.io/pulsescout/preview.png">
+<meta property="og:image" content="https://pulsescout.eu/preview.png">
 <style>
   :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
   * { box-sizing: border-box; }
@@ -38,7 +40,7 @@
 </head>
 <body>
   <nav class="nav">
-    <a href="index.html">🎯 Position Size</a>
+    <a href="./">🎯 Position Size</a>
     <a href="liquidation-calculator.html">⚡ Liquidation &amp; Fees</a>
     <a class="active" href="dca-simulator.html">📊 DCA Simulator</a>
     <a href="flip-profit-calculator.html">🔥 Flip Profit</a>
@@ -111,8 +113,9 @@ async function subLead(ev,src){
   ev.preventDefault();
   const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
   msg.textContent='Unlocking...';
+  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
   try{
-    const r=await fetch('https://92-5-11-86.sslip.io/public/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
+    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
     const d=await r.json();
     msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
   }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}

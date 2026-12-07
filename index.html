@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PulseScout AI — Autonomous 4H Crypto/Stock RSI Radar &amp; 85% OFF Tech Deal Sniper</title>
 <meta name="description" content="Free 24/7 AI Market RSI(14) &amp; SMA-20 Momentum Radar (BTC, ETH, SOL, NVDA, SPY, QQQ), 75-95% OFF Steam/Software Deal Sniper, and Free Offline HTML5 Position Size Calculator.">
+<link rel="canonical" href="https://pulsescout.eu/">
+<meta property="og:url" content="https://pulsescout.eu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PulseScout AI — 24/7 Quant RSI Radar &amp; 85% OFF Deal Sniper">
 <meta property="og:description" content="Live 4H RSI(14) &amp; SMA-20 setups + automated 75%–95% OFF PC game &amp; software price drops + 100% Free Position Risk Calculator.">
-<meta property="og:image" content="https://testtechteam200-star.github.io/pulsescout/preview.png">
+<meta property="og:image" content="https://pulsescout.eu/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PulseScout AI — 24/7 Quant RSI Radar &amp; Deal Sniper">
 <meta name="twitter:description" content="Try the free Position Risk Calculator in your browser or connect to the live 24/7 autonomous feed.">
-<meta name="twitter:image" content="https://testtechteam200-star.github.io/pulsescout/preview.png">
+<meta name="twitter:image" content="https://pulsescout.eu/preview.png">
 <style>
   :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
   * { box-sizing: border-box; }
@@ -77,6 +79,10 @@
       <div style="display:flex;gap:10px;">
         <input id="e" type="number" value="100" placeholder="Entry" oninput="c()">
         <input id="s" type="number" value="95" placeholder="Stop-Loss" oninput="c()">
+      </div>
+      <div style="display:flex;gap:10px;margin-top:4px;">
+        <div style="flex:1;"><label>Lot Step Size (units)</label><input id="step" type="number" value="0.001" step="any" oninput="c()"></div>
+        <div style="flex:1;"><label>Stop Slippage (%)</label><input id="slip" type="number" value="0.10" step="0.05" oninput="c()"></div>
       </div>
       <button class="calc-btn" onclick="c()">Calculate Optimal Position</button>
       <div id="o" class="res-box"></div>
@@ -146,21 +152,32 @@
 function c(){
   const b=+document.getElementById('b').value||0, r=+document.getElementById('r').value||0;
   const e=+document.getElementById('e').value||0, s=+document.getElementById('s').value||0;
+  const st=Math.max(0,+document.getElementById('step').value||0);
+  const slp=Math.max(0,+document.getElementById('slip').value||0)/100;
   const d=Math.abs(e-s);
   if(d<=0||e<=0){ document.getElementById('o').innerHTML='Enter valid Entry and Stop-Loss prices.'; return; }
   const loss=b*(r/100), u=loss/d, pos=u*e;
-  const lev = b>0 ? (pos/b).toFixed(2) : '0.00';
+  const su=st>0 ? Math.floor((u+1e-12)/st)*st : u;
+  const stepPos=su*e;
+  const slipGap=s*slp;
+  const realLoss=su*(d+slipGap);
+  const realPct=b>0 ? (realLoss/b)*100 : 0;
+  const lev=b>0 ? (stepPos/b).toFixed(2) : '0.00';
   document.getElementById('o').innerHTML=
-    `Max Dollar Risk: <b>$${loss.toFixed(2)}</b><br>`+
-    `Optimal Position Size: <b>$${pos.toFixed(2)}</b> (<b>${u.toFixed(4)}</b> units • ${lev}x equity)`;
+    `Planned Risk (${r.toFixed(2)}%): <b>$${loss.toFixed(2)}</b> (${u.toFixed(4)} units • $${pos.toFixed(2)})<br>`+
+    `Stepped Position: <b>$${stepPos.toFixed(2)}</b> (<b>${su.toFixed(4)}</b> units • ${lev}x equity)<br>`+
+    `<span style="color:var(--amber);">Realized Risk w/ Step + ${(slp*100).toFixed(2)}% Slippage: <b>$${realLoss.toFixed(2)}</b> (${realPct.toFixed(2)}% equity)</span>`;
 }
 c();
 async function subLead(ev){
   ev.preventDefault();
   const el = document.getElementById('subEmail'), msg = document.getElementById('subMsg');
   msg.textContent = 'Unlocking...';
+  const subEndpoint = location.hostname.endsWith('pulsescout.eu')
+    ? '/public/subscribe'
+    : 'https://92-5-11-86.sslip.io/public/subscribe';
   try {
-    const r = await fetch('https://92-5-11-86.sslip.io/public/subscribe', {
+    const r = await fetch(subEndpoint, {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({email: el.value.trim(), source: 'index'})
     });
