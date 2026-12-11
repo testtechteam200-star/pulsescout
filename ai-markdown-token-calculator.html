@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML to Clean AI Markdown &amp; LLM RAG Token Cost Calculator | PulseScout AI</title>
+<meta name="description" content="Convert noisy HTML or web pages into clean LLM-ready Markdown locally in your browser and calculate exact RAG token and API cost savings.">
+<link rel="canonical" href="https://pulsescout.eu/ai-markdown-token-calculator.html">
+<meta property="og:url" content="https://pulsescout.eu/ai-markdown-token-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTML to AI Markdown &amp; RAG Token Cost Calculator | PulseScout AI">
+<meta property="og:description" content="Strip HTML boilerplate locally in your browser, generate clean RAG Markdown, and see exact LLM token cost savings.">
+<meta property="og:image" content="https://pulsescout.eu/preview.png">
+<style>
+  :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .nav { max-width:980px; margin:0 auto; padding:16px 20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; border-bottom:1px solid #1e293b; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:6px 12px; border-radius:8px; background:#111827; border:1px solid #1f2937; }
+  .nav a.active, .nav a:hover { color:var(--blue); border-color:var(--blue); }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:clamp(24px, 4vw, 38px); margin:0 0 10px; text-align:center; }
+  .sub { color:var(--muted); text-align:center; max-width:700px; margin:0 auto 28px; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:22px; }
+  .card { background:var(--card); border:1px solid #1f2937; border-radius:16px; padding:22px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-top:12px; font-weight:600; }
+  input, textarea { width:100%; padding:11px; margin-top:5px; border-radius:8px; border:1px solid #334155; background:#0b0f19; color:#fff; font-size:14px; font-family:inherit; }
+  textarea { min-height:190px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; resize:vertical; }
+  .res-box { margin-top:14px; padding:14px; border-radius:10px; background:#0b0f19; border:1px solid #1e293b; font-size:14px; }
+  .row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #1f2937; }
+  .row:last-child { border-bottom:none; }
+  .cta { margin-top:26px; text-align:center; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .btn { padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none; font-size:14px; display:inline-block; border:none; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#052e16; }
+  .btn-sec { background:var(--blue); color:#082f49; }
+  .btn-amber { background:var(--amber); color:#1c1917; }
+  .btn-ghost { background:#131b2e; color:var(--text); border:1px solid #334155; padding:8px 12px; font-size:12.5px; border-radius:8px; }
+  footer { text-align:center; padding:24px 16px; color:#64748b; font-size:13px; border-top:1px solid #111827; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="./">🎯 Position Size</a>
+    <a href="liquidation-calculator.html">⚡ Liquidation &amp; Fees</a>
+    <a href="dca-simulator.html">📊 DCA Simulator</a>
+    <a href="flip-profit-calculator.html">🔥 Flip Profit</a>
+    <a href="rsi-cheat-sheet.html">📈 4H RSI &amp; R:R</a>
+    <a class="active" href="ai-markdown-token-calculator.html">🧹 AI Markdown &amp; Tokens</a>
+    <a href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
+    <a href="ecom-margin-roas-calculator.html">🛍️ Ecom Margin &amp; ROAS</a>
+    <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
+    <a href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
+  </nav>
+  <main class="wrap">
+    <h1>🧹 HTML to Clean AI Markdown &amp; RAG Token Calculator</h1>
+    <p class="sub">Strip noisy scripts, navbars, and HTML bloat before feeding web pages into LLMs or RAG pipelines. Runs 100% locally in your browser.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="margin:0;color:var(--blue);">1. Paste HTML or Raw Text</h3>
+          <button type="button" class="btn-ghost" onclick="loadSample()">Load Sample HTML</button>
+        </div>
+        <textarea id="rawIn" oninput="calc()" placeholder="Paste raw HTML or webpage markup here..."></textarea>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <div style="flex:1;"><label>LLM Input Price ($ / 1M tokens)</label><input id="pricePerM" type="number" value="2.50" step="0.05" min="0" oninput="calc()"></div>
+          <div style="flex:1;"><label>Monthly Pages / Runs</label><input id="pagesMo" type="number" value="5000" step="100" min="1" oninput="calc()"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="margin:0;color:var(--accent);">2. Clean AI Markdown Output</h3>
+          <button type="button" id="copyBtn" class="btn-ghost" onclick="copyMd()">Copy Markdown</button>
+        </div>
+        <textarea id="mdOut" readonly placeholder="Clean Markdown appears here..."></textarea>
+        <div id="statsBox" class="res-box"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-sec" href="https://rapidapi.com/IvanPtrov/api/webpage-to-clean-markdown-for-ai-and-rag">🔌 Automate via Webpage-to-Markdown API (100 Free/mo)</a>
+      <a class="btn btn-primary" href="https://t.me/PulseScoutAI_bot">🤖 Launch @PulseScoutAI_bot</a>
+      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Standalone Toolkits</a>
+    </div>
+
+    <div class="card" style="margin-top:24px;border-color:#065f46;">
+      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Get the Free Offline Toolkit &amp; Weekly Automation Notes</h3>
+      <form onsubmit="return subLead(event,'ai-markdown-token')" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="subEmail" type="email" required placeholder="you@domain.com" style="flex:1;min-width:200px;margin-top:0;">
+        <button type="submit" class="btn btn-primary">Unlock Free Kit →</button>
+      </form>
+      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
+    </div>
+  </main>
+  <footer>PulseScout AI • Client-side HTML-to-Markdown &amp; RAG Token Estimator. Zero page text leaves your browser.</footer>
+
+<script>
+const SAMPLE_HTML = `<header><nav><a href="/">Home</a> | <a href="/pricing">Pricing</a></nav></header>
+<script>console.log("tracking noise");<\/script>
+<main>
+  <h1>How Clean Markdown Cuts RAG Costs by 80%</h1>
+  <p>Raw scraped HTML packs <b>navbars</b>, inline styles, and scripts that waste LLM context windows. Read our <a href="https://pulsescout.eu/">live tool suite</a>.</p>
+  <ul>
+    <li>Removes script, style, and navigation noise</li>
+    <li>Preserves headings, links, and code blocks</li>
+  </ul>
+  <pre><code>curl https://pulsescout.eu/ai-markdown-token-calculator.html</code></pre>
+</main>
+<footer>Copyright 2026 Example Corp • Cookie Settings</footer>`;
+
+function nodeToMd(node){
+  if(node.nodeType === 3) return node.nodeValue.replace(/\s+/g, ' ');
+  if(node.nodeType !== 1) return '';
+  const tag = node.tagName.toLowerCase();
+  if(['script','style','noscript','svg','iframe','nav','footer','header','aside'].includes(tag)) return '';
+  if(tag === 'br') return '\n';
+  if(tag === 'hr') return '\n---\n';
+  const inner = Array.from(node.childNodes).map(nodeToMd).join('');
+  const clean = inner.trim();
+  if(!clean) return '';
+  if(tag === 'h1') return `\n# ${clean}\n\n`;
+  if(tag === 'h2') return `\n## ${clean}\n\n`;
+  if(tag === 'h3') return `\n### ${clean}\n\n`;
+  if(tag === 'p' || tag === 'section' || tag === 'article' || tag === 'main') return `\n${clean}\n\n`;
+  if(tag === 'li') return `- ${clean}\n`;
+  if(tag === 'ul' || tag === 'ol') return `\n${inner.trim()}\n\n`;
+  if(tag === 'strong' || tag === 'b') return `**${clean}**`;
+  if(tag === 'em' || tag === 'i') return `*${clean}*`;
+  if(tag === 'pre'){
+    const codeTxt = node.textContent.trim();
+    const fence = codeTxt.includes('```') ? '````' : '```';
+    return `\n${fence}\n${codeTxt}\n${fence}\n\n`;
+  }
+  if(tag === 'code') return `\`${clean.replace(/`/g, "'")}\``;
+  if(tag === 'a'){
+    const href = (node.getAttribute('href') || '').trim();
+    const safeHref = /^(https?:\/\/|\/|\.\/|#)/i.test(href) ? href.replace(/\)/g, '%29') : '';
+    return safeHref ? `[${clean}](${safeHref})` : clean;
+  }
+  return inner;
+}
+
+function htmlToMarkdown(raw){
+  if(!raw.trim()) return '';
+  if(!/<[a-z][\s\S]*>/i.test(raw)) return raw.replace(/\n{3,}/g, '\n\n').trim();
+  const doc = new DOMParser().parseFromString(raw, 'text/html');
+  return nodeToMd(doc.body).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function estTokens(txt){
+  if(!txt) return 0;
+  const byChars = txt.length / 4.0;
+  const words = txt.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round((byChars + words * 1.33) / 2));
+}
+
+function calc(){
+  const raw = document.getElementById('rawIn').value || '';
+  const pricePerM = Math.max(0, +document.getElementById('pricePerM').value || 0);
+  const pagesMo = Math.max(1, +document.getElementById('pagesMo').value || 1);
+  const md = htmlToMarkdown(raw);
+  document.getElementById('mdOut').value = md;
+  const rawChars = raw.length;
+  const mdChars = md.length;
+  const rawTok = estTokens(raw);
+  const mdTok = estTokens(md);
+  const savedTok = Math.max(0, rawTok - mdTok);
+  const bloatPct = rawTok > 0 ? ((savedTok / rawTok) * 100) : 0;
+  const rawCostMo = (rawTok * pagesMo / 1000000) * pricePerM;
+  const mdCostMo = (mdTok * pagesMo / 1000000) * pricePerM;
+  const savedMo = Math.max(0, rawCostMo - mdCostMo);
+  document.getElementById('statsBox').innerHTML =
+    `<div class="row"><span>Raw Size vs. Clean Markdown</span><b>${rawChars} -> ${mdChars} chars</b></div>`+
+    `<div class="row"><span>Est. Tokens (Raw -> Clean)</span><b>${rawTok} -> ${mdTok} tok</b></div>`+
+    `<div class="row"><span>Context Bloat Removed</span><b style="color:var(--accent);">${bloatPct.toFixed(1)}% (${savedTok} tok/page)</b></div>`+
+    `<div class="row"><span>Monthly Cost (${pagesMo.toLocaleString()} pages)</span><b>$${rawCostMo.toFixed(2)} -> $${mdCostMo.toFixed(2)}</b></div>`+
+    `<div class="row"><span>Projected Monthly LLM Savings</span><b style="color:var(--amber);">$${savedMo.toFixed(2)} / mo</b></div>`;
+}
+
+function loadSample(){
+  document.getElementById('rawIn').value = SAMPLE_HTML;
+  calc();
+}
+
+async function copyMd(){
+  const txt = document.getElementById('mdOut').value;
+  if(!txt) return;
+  try{
+    await navigator.clipboard.writeText(txt);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(()=>{ btn.textContent = 'Copy Markdown'; }, 1500);
+  }catch(e){}
+}
+
+loadSample();
+
+async function subLead(ev,src){
+  ev.preventDefault();
+  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
+  msg.textContent='Unlocking...';
+  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
+  try{
+    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
+    const d=await r.json();
+    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
+  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
+  return false;
+}
+</script>
+</body>
+</html>

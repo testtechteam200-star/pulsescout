@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify &amp; Etsy Net Profit Margin, Fee &amp; Break-Even ROAS Calculator | PulseScout AI</title>
+<meta name="description" content="Free 100% client-side e-commerce profit calculator. Calculate Shopify, Etsy, Stripe &amp; WooCommerce transaction fees, refund losses, VAT extraction, break-even ROAS &amp; CPA scenarios.">
+<link rel="canonical" href="https://pulsescout.eu/ecom-margin-roas-calculator.html">
+<meta property="og:url" content="https://pulsescout.eu/ecom-margin-roas-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shopify &amp; Etsy Net Profit Margin, Fee &amp; Break-Even ROAS Calculator | PulseScout AI">
+<meta property="og:description" content="Calculate real net profit margins, exact platform fees, refund impact, and break-even ROAS across Shopify, Etsy, WooCommerce, and Stripe.">
+<meta property="og:image" content="https://pulsescout.eu/preview.png">
+<style>
+  :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --danger:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .nav { max-width:1040px; margin:0 auto; padding:16px 20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; border-bottom:1px solid #1e293b; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:6px 12px; border-radius:8px; background:#111827; border:1px solid #1f2937; }
+  .nav a.active, .nav a:hover { color:var(--accent); border-color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:clamp(24px, 4vw, 36px); margin:0 0 10px; text-align:center; }
+  .sub { color:var(--muted); text-align:center; max-width:760px; margin:0 auto 28px; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:22px; }
+  .card { background:var(--card); border:1px solid #1f2937; border-radius:16px; padding:22px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-top:10px; font-weight:600; }
+  input[type="text"], input[type="number"], select, textarea { width:100%; padding:10px 11px; margin-top:5px; border-radius:8px; border:1px solid #334155; background:#0b0f19; color:#fff; font-size:14px; font-family:inherit; }
+  .input-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .input-col { flex:1; min-width:140px; }
+  .checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; margin-top:12px; font-size:13px; color:#cbd5e1; }
+  .checks label { display:flex; align-items:center; gap:7px; margin-top:0; font-weight:500; cursor:pointer; color:#cbd5e1; }
+  .checks input { width:auto; margin:0; accent-color:var(--accent); }
+  .res-box { margin-top:14px; padding:14px; border-radius:10px; background:#0b0f19; border:1px solid #1e293b; font-size:13.5px; }
+  .row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #1f2937; gap:10px; align-items:center; }
+  .row:last-child { border-bottom:none; }
+  .val { font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .val-accent { color:var(--accent); }
+  .val-amber { color:var(--amber); }
+  .val-blue { color:var(--blue); }
+  .val-danger { color:var(--danger); }
+  .cta { margin-top:26px; text-align:center; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .btn { padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none; font-size:14px; display:inline-block; border:none; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#052e16; }
+  .btn-sec { background:var(--blue); color:#082f49; }
+  .btn-amber { background:var(--amber); color:#1c1917; }
+  .btn-ghost { background:#131b2e; color:var(--text); border:1px solid #334155; padding:7px 11px; font-size:12.5px; border-radius:8px; cursor:pointer; font-weight:600; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .table-wrap { overflow-x:auto; margin-top:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; text-align:left; }
+  th, td { padding:9px 12px; border:1px solid #1e293b; }
+  th { background:#0f172a; color:var(--muted); font-weight:600; }
+  td { background:#0b0f19; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; text-transform:uppercase; }
+  .badge-warn { background:rgba(245, 158, 11, 0.15); color:var(--amber); border:1px solid var(--amber); }
+  .badge-danger { background:rgba(239, 68, 68, 0.15); color:var(--danger); border:1px solid var(--danger); }
+  .badge-success { background:rgba(16, 185, 129, 0.15); color:var(--accent); border:1px solid var(--accent); }
+  footer { text-align:center; padding:24px 16px; color:#64748b; font-size:13px; border-top:1px solid #111827; margin-top:40px; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="./">🎯 Position Size</a>
+    <a href="liquidation-calculator.html">⚡ Liquidation &amp; Fees</a>
+    <a href="dca-simulator.html">📊 DCA Simulator</a>
+    <a href="flip-profit-calculator.html">🔥 Flip Profit</a>
+    <a href="rsi-cheat-sheet.html">📈 4H RSI &amp; R:R</a>
+    <a href="ai-markdown-token-calculator.html">🧹 AI Markdown &amp; Tokens</a>
+    <a href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
+    <a class="active" href="ecom-margin-roas-calculator.html">🛍️ Ecom Margin &amp; ROAS</a>
+    <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
+    <a href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
+  </nav>
+
+  <main class="wrap">
+    <h1>🛍️ Shopify &amp; Etsy Net Profit, Margin &amp; Break-Even ROAS Calculator</h1>
+    <p class="sub">Calculate exact seller fees, refund loss buffers, VAT extraction, unit contribution margins, and your precise Break-Even ROAS and CPA. Never scale unprofitable ad campaigns again.</p>
+
+    <div class="grid">
+      <!-- Input Card -->
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;color:var(--blue);">1. Store Preset &amp; Unit Economics</h3>
+          <span style="font-size:12px;color:var(--muted);">100% Offline &amp; Private</span>
+        </div>
+
+        <div class="input-row">
+          <div class="input-col">
+            <label>Platform Preset</label>
+            <select id="platformPreset" onchange="applyPreset()">
+              <option value="shopify_basic">Shopify Basic (2.9% + $0.30)</option>
+              <option value="shopify_std">Shopify Standard (2.6% + $0.30)</option>
+              <option value="etsy_std">Etsy Standard (6.5% tx + 3.0% + $0.25 + $0.20)</option>
+              <option value="woo_stripe">WooCommerce / Stripe (2.9% + $0.30)</option>
+              <option value="custom">Custom Platform Fees</option>
+            </select>
+          </div>
+          <div class="input-col" style="max-width:110px;">
+            <label>Currency</label>
+            <select id="currency" onchange="calculate()">
+              <option value="$">$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+              <option value="£">£ (GBP)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-col">
+            <label>Selling Price (Retail)</label>
+            <input type="number" id="retailPrice" value="49.00" step="0.01" min="0" oninput="calculate()">
+          </div>
+          <div class="input-col">
+            <label>Shipping Charged to Buyer</label>
+            <input type="number" id="shippingCharged" value="5.00" step="0.01" min="0" oninput="calculate()">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-col">
+            <label>Product COGS (Unit Cost)</label>
+            <input type="number" id="cogs" value="14.00" step="0.01" min="0" oninput="calculate()">
+          </div>
+          <div class="input-col">
+            <label>Shipping &amp; Packaging Cost</label>
+            <input type="number" id="shippingCost" value="6.50" step="0.01" min="0" oninput="calculate()">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-col">
+            <label>Ad Spend / CPA per Order</label>
+            <input type="number" id="adSpend" value="12.00" step="0.01" min="0" oninput="calculate()">
+          </div>
+          <div class="input-col">
+            <label>Monthly Orders (Volume)</label>
+            <input type="number" id="orderVolume" value="350" step="1" min="1" oninput="calculate()">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-col">
+            <label>VAT / Sales Tax Inclusive (%)</label>
+            <input type="number" id="vatRate" value="0" step="0.5" min="0" max="100" placeholder="e.g. 20 for UK/EU" oninput="calculate()">
+          </div>
+          <div class="input-col">
+            <label>Expected Refund / Return Rate (%)</label>
+            <input type="number" id="refundRate" value="3.0" step="0.5" min="0" max="100" oninput="calculate()">
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #1e293b;">
+          <h4 style="margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;">Platform &amp; Payment Fee Breakdown</h4>
+          <div class="input-row">
+            <div class="input-col">
+              <label>Transaction Fee (%)</label>
+              <input type="number" id="feePct" value="2.9" step="0.1" min="0" oninput="onCustomFeeInput()">
+            </div>
+            <div class="input-col">
+              <label>Fixed Fee per Order</label>
+              <input type="number" id="feeFixed" value="0.30" step="0.01" min="0" oninput="onCustomFeeInput()">
+            </div>
+            <div class="input-col">
+              <label>Listing Fee</label>
+              <input type="number" id="feeListing" value="0.00" step="0.01" min="0" oninput="onCustomFeeInput()">
+            </div>
+          </div>
+          <div class="checks" id="etsyExtraWrap" style="display:none;">
+            <label><input id="optEtsyOffsite" type="checkbox" onchange="calculate()"> Etsy Offsite Ads (15% on total order)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Metrics Card -->
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;color:var(--accent);">2. Margins, Break-Even ROAS &amp; Net Profit</h3>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-ghost" onclick="copySummary()" id="copyBtn">📋 Copy Summary</button>
+            <button type="button" class="btn-ghost" onclick="exportCsv()">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <div class="res-box">
+          <div class="row">
+            <span style="color:var(--muted);">Gross Order Revenue (Price + Ship)</span>
+            <span class="val" id="resGrossRev">$54.00</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Tax/VAT Extracted (<span id="resVatPct">0%</span>)</span>
+            <span class="val" id="resVatVal">$0.00</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Net Ex-Tax Revenue</span>
+            <span class="val val-blue" id="resNetRev">$54.00</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Platform &amp; Processing Fees</span>
+            <span class="val val-danger" id="resFees">-$1.87</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Cost of Goods (COGS + Shipping)</span>
+            <span class="val val-danger" id="resTotalCogs">-$20.50</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Expected Refund Buffer</span>
+            <span class="val val-amber" id="resRefundLoss">-$1.62</span>
+          </div>
+          <div class="row" style="background:#0f172a;margin:4px -8px;padding:8px;border-radius:6px;">
+            <span style="font-weight:600;">Contribution Margin (Pre-Ads)</span>
+            <span class="val val-accent" id="resContribMargin">$30.01 (55.6%)</span>
+          </div>
+        </div>
+
+        <div class="res-box" style="border-color:#334155;background:#0d1322;">
+          <div class="row">
+            <span style="font-weight:600;">Break-Even ROAS (Net Ex-Tax)</span>
+            <span class="val" id="resBeRoas" style="font-size:15px;">1.80x</span>
+          </div>
+          <div class="row">
+            <span style="font-weight:600;">Max Allowable CPA (Break-Even)</span>
+            <span class="val val-amber" id="resBeCpa" style="font-size:15px;">$30.01</span>
+          </div>
+          <div class="row">
+            <span style="color:var(--muted);">Actual Ad Spend (CPA)</span>
+            <span class="val val-danger" id="resAdSpend">-$12.00</span>
+          </div>
+          <div class="row" style="border-top:1px solid #334155;padding-top:10px;">
+            <span style="font-weight:700;font-size:15px;">Net Profit Per Order</span>
+            <span class="val" id="resNetProfitUnit" style="font-size:16px;">$18.01 (33.4%)</span>
+          </div>
+          <div class="row">
+            <span style="font-weight:700;color:var(--accent);">Monthly Net Profit (<span id="resMonthlyOrders">350</span> orders)</span>
+            <span class="val val-accent" id="resMonthlyNet" style="font-size:17px;">$6,303.50</span>
+          </div>
+        </div>
+
+        <div id="roasWarning" style="display:none;margin-top:10px;padding:10px;border-radius:8px;background:rgba(239, 68, 68, 0.15);border:1px solid var(--danger);color:#fca5a5;font-size:13px;">
+          ⚠️ <strong>Negative Unit Margin:</strong> COGS, shipping, and fees exceed net revenue. Break-even ROAS is impossible until unit costs are reduced or prices are raised.
+        </div>
+
+        <div class="table-wrap">
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--blue);">Target ROAS &amp; Max CPA Scenarios</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Target Strategy</th>
+                <th>Target Margin</th>
+                <th>Target ROAS</th>
+                <th>Max Target CPA</th>
+                <th>Unit Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="scenarioBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Cross-CTAs -->
+    <div class="cta">
+      <a class="btn btn-sec" href="csv-cleaner-deduplicator.html">🧼 Clean Messy Shopify &amp; Lead CSVs</a>
+      <a class="btn btn-primary" href="ai-chatbot-widget.html">🤖 AI Chatbot Widget for Ecom</a>
+      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Download Ecom Toolkits</a>
+      <a class="btn btn-ghost" href="https://t.me/PulseScoutAI_bot">⚡ PulseScout AI Alerts</a>
+    </div>
+
+    <!-- Brevo Lead Magnet Box -->
+    <div class="card" style="margin-top:28px;border-color:#065f46;">
+      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Download the Free E-Commerce Margin Spreadsheet &amp; ROAS Guide</h3>
+      <p style="margin:4px 0 14px;color:var(--muted);font-size:13.5px;">Get our battle-tested Google Sheets margin workbook with multi-currency support, Etsy ad estimators, and weekly B2B automation cheat sheets.</p>
+      <form onsubmit="return subLead(event,'ecom-margin-roas')" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="subEmail" type="email" required placeholder="founder@yourstore.com" style="flex:1;min-width:200px;margin-top:0;">
+        <button type="submit" class="btn btn-primary">Get Free Ecom Kit →</button>
+      </form>
+      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
+    </div>
+  </main>
+
+  <footer>PulseScout AI • 100% Client-Side E-Commerce Calculator. Zero financial data ever leaves your device.</footer>
+
+<script>
+let lastMetrics = {};
+
+function applyPreset() {
+  const preset = document.getElementById('platformPreset').value;
+  const wrap = document.getElementById('etsyExtraWrap');
+  wrap.style.display = 'none';
+
+  if (preset === 'shopify_basic') {
+    document.getElementById('feePct').value = 2.9;
+    document.getElementById('feeFixed').value = 0.30;
+    document.getElementById('feeListing').value = 0.00;
+  } else if (preset === 'shopify_std') {
+    document.getElementById('feePct').value = 2.6;
+    document.getElementById('feeFixed').value = 0.30;
+    document.getElementById('feeListing').value = 0.00;
+  } else if (preset === 'etsy_std') {
+    // Etsy: 6.5% transaction + 3% payment processing = 9.5% + $0.25 payment + $0.20 listing
+    document.getElementById('feePct').value = 9.5;
+    document.getElementById('feeFixed').value = 0.25;
+    document.getElementById('feeListing').value = 0.20;
+    wrap.style.display = 'block';
+  } else if (preset === 'woo_stripe') {
+    document.getElementById('feePct').value = 2.9;
+    document.getElementById('feeFixed').value = 0.30;
+    document.getElementById('feeListing').value = 0.00;
+  }
+  calculate();
+}
+
+function onCustomFeeInput() {
+  document.getElementById('platformPreset').value = 'custom';
+  calculate();
+}
+
+function calculate() {
+  const curr = document.getElementById('currency').value;
+  const retail = parseFloat(document.getElementById('retailPrice').value) || 0;
+  const shippingCharged = parseFloat(document.getElementById('shippingCharged').value) || 0;
+  const cogs = parseFloat(document.getElementById('cogs').value) || 0;
+  const shippingCost = parseFloat(document.getElementById('shippingCost').value) || 0;
+  const adSpend = parseFloat(document.getElementById('adSpend').value) || 0;
+  const orderVolume = parseInt(document.getElementById('orderVolume').value, 10) || 1;
+  const vatRate = (parseFloat(document.getElementById('vatRate').value) || 0) / 100;
+  const refundRate = (parseFloat(document.getElementById('refundRate').value) || 0) / 100;
+
+  let feePct = (parseFloat(document.getElementById('feePct').value) || 0) / 100;
+  const feeFixed = parseFloat(document.getElementById('feeFixed').value) || 0;
+  const feeListing = parseFloat(document.getElementById('feeListing').value) || 0;
+
+  const isEtsyOffsite = document.getElementById('platformPreset').value === 'etsy_std' && document.getElementById('optEtsyOffsite').checked;
+  if (isEtsyOffsite) {
+    feePct += 0.15; // 15% Etsy offsite ads fee
+  }
+
+  // 1. Gross Revenue
+  const grossOrderRev = retail + shippingCharged;
+
+  // 2. VAT Extraction (if inclusive: vat = gross * (rate / (1 + rate)))
+  const vatExtracted = vatRate > 0 ? (grossOrderRev * (vatRate / (1 + vatRate))) : 0;
+  const netExTaxRev = grossOrderRev - vatExtracted;
+
+  // 3. Platform & Payment Fees (applied to gross transaction amount)
+  const totalFees = (grossOrderRev * feePct) + feeFixed + feeListing;
+
+  // 4. Product & Delivery COGS
+  const totalCogs = cogs + shippingCost;
+
+  // 5. Refund buffer (estimated loss per order based on net revenue)
+  const refundLoss = netExTaxRev * refundRate;
+
+  // 6. Contribution Margin before Ads
+  const contribMarginBeforeAds = netExTaxRev - totalFees - totalCogs - refundLoss;
+  const contribMarginPct = netExTaxRev > 0 ? (contribMarginBeforeAds / netExTaxRev) * 100 : 0;
+
+  // 7. Break-even ROAS & CPA
+  // Break-even CPA is the exact contribution margin before ads.
+  const beCpa = contribMarginBeforeAds;
+  // Break-even ROAS: Gross Revenue (or Ex-Tax Rev) / Ad Spend where Net Profit = 0
+  // Standard Ecom formula: Break-even ROAS = Net Ex-Tax Revenue / Contribution Margin Before Ads
+  let beRoas = contribMarginBeforeAds > 0 ? (netExTaxRev / contribMarginBeforeAds) : 0;
+
+  // 8. Net Profit
+  const netProfitUnit = contribMarginBeforeAds - adSpend;
+  const netMarginPct = netExTaxRev > 0 ? (netProfitUnit / netExTaxRev) * 100 : 0;
+  const monthlyNet = netProfitUnit * orderVolume;
+
+  // Save for export/copy
+  lastMetrics = {
+    curr, retail, shippingCharged, grossOrderRev, vatRate: (vatRate * 100).toFixed(1), vatExtracted,
+    netExTaxRev, totalFees, totalCogs, refundLoss, contribMarginBeforeAds, contribMarginPct,
+    beRoas, beCpa, adSpend, netProfitUnit, netMarginPct, orderVolume, monthlyNet
+  };
+
+  // Update UI Elements
+  document.getElementById('resGrossRev').textContent = `${curr}${grossOrderRev.toFixed(2)}`;
+  document.getElementById('resVatPct').textContent = `${(vatRate * 100).toFixed(1)}%`;
+  document.getElementById('resVatVal').textContent = `${curr}${vatExtracted.toFixed(2)}`;
+  document.getElementById('resNetRev').textContent = `${curr}${netExTaxRev.toFixed(2)}`;
+  document.getElementById('resFees').textContent = `-${curr}${totalFees.toFixed(2)}`;
+  document.getElementById('resTotalCogs').textContent = `-${curr}${totalCogs.toFixed(2)}`;
+  document.getElementById('resRefundLoss').textContent = `-${curr}${refundLoss.toFixed(2)}`;
+  document.getElementById('resContribMargin').textContent = `${curr}${contribMarginBeforeAds.toFixed(2)} (${contribMarginPct.toFixed(1)}%)`;
+  
+  const roasWarnEl = document.getElementById('roasWarning');
+  const beRoasEl = document.getElementById('resBeRoas');
+  if (contribMarginBeforeAds <= 0) {
+    roasWarnEl.style.display = 'block';
+    beRoasEl.textContent = 'N/A (Loss)';
+    beRoasEl.className = 'val val-danger';
+  } else {
+    roasWarnEl.style.display = 'none';
+    beRoasEl.textContent = `${beRoas.toFixed(2)}x`;
+    beRoasEl.className = beRoas <= 2.0 ? 'val val-accent' : (beRoas <= 3.5 ? 'val val-amber' : 'val val-danger');
+  }
+
+  document.getElementById('resBeCpa').textContent = `${curr}${beCpa.toFixed(2)}`;
+  document.getElementById('resAdSpend').textContent = `-${curr}${adSpend.toFixed(2)}`;
+  
+  const unitProfitEl = document.getElementById('resNetProfitUnit');
+  unitProfitEl.textContent = `${curr}${netProfitUnit.toFixed(2)} (${netMarginPct.toFixed(1)}%)`;
+  unitProfitEl.className = netProfitUnit >= 0 ? 'val val-accent' : 'val val-danger';
+
+  const monthlyEl = document.getElementById('resMonthlyNet');
+  document.getElementById('resMonthlyOrders').textContent = orderVolume.toLocaleString();
+  monthlyEl.textContent = `${curr}${monthlyNet.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+  monthlyEl.className = monthlyNet >= 0 ? 'val val-accent' : 'val val-danger';
+
+  // Render Target ROAS Scenarios Table
+  renderScenarios(curr, netExTaxRev, contribMarginBeforeAds);
+}
+
+function renderScenarios(curr, netRev, contrib) {
+  const tbody = document.getElementById('scenarioBody');
+  tbody.innerHTML = '';
+  
+  const targets = [
+    { name: 'Break-Even', margin: 0.0, badge: 'badge-warn' },
+    { name: 'Healthy Target', margin: 0.15, badge: 'badge-success' },
+    { name: 'Scale Target', margin: 0.25, badge: 'badge-success' }
+  ];
+
+  targets.forEach(t => {
+    const desiredProfit = netRev * t.margin;
+    const maxCpa = contrib - desiredProfit;
+    const roas = maxCpa > 0 ? (netRev / maxCpa) : null;
+    
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${t.name}</strong> <span class="badge ${t.badge}">${(t.margin * 100)}%</span></td>
+      <td>${(t.margin * 100)}% Net</td>
+      <td style="color:${roas ? 'var(--blue)' : 'var(--danger)'};font-weight:700;">${roas ? roas.toFixed(2) + 'x' : 'Impossible'}</td>
+      <td style="color:${maxCpa >= 0 ? 'var(--accent)' : 'var(--danger)'};">${curr}${maxCpa.toFixed(2)}</td>
+      <td>${curr}${desiredProfit.toFixed(2)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function copySummary() {
+  if (!lastMetrics.grossOrderRev) return;
+  const m = lastMetrics;
+  const txt = `PulseScout AI - E-Commerce Margin & ROAS Summary:
+--------------------------------------------------
+Gross Order Value: ${m.curr}${m.grossOrderRev.toFixed(2)} (Retail ${m.curr}${m.retail} + Ship ${m.curr}${m.shippingCharged})
+Net Ex-Tax Revenue: ${m.curr}${m.netExTaxRev.toFixed(2)} (Tax: ${m.vatRate}%)
+COGS & Shipping: -${m.curr}${m.totalCogs.toFixed(2)}
+Platform Fees: -${m.curr}${m.totalFees.toFixed(2)}
+Refund Buffer: -${m.curr}${m.refundLoss.toFixed(2)}
+Contribution Margin: ${m.curr}${m.contribMarginBeforeAds.toFixed(2)} (${m.contribMarginPct.toFixed(1)}%)
+--------------------------------------------------
+Break-Even ROAS: ${m.beRoas > 0 ? m.beRoas.toFixed(2) + 'x' : 'N/A (Negative)'}
+Break-Even CPA: ${m.curr}${m.beCpa.toFixed(2)}
+Current Ad CPA: ${m.curr}${m.adSpend.toFixed(2)}
+Net Profit / Order: ${m.curr}${m.netProfitUnit.toFixed(2)} (${m.netMarginPct.toFixed(1)}%)
+Monthly Projection (${m.orderVolume} orders): ${m.curr}${m.monthlyNet.toFixed(2)}
+--------------------------------------------------
+Calculated offline via https://pulsescout.eu/ecom-margin-roas-calculator.html`;
+
+  try {
+    await navigator.clipboard.writeText(txt);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy Summary'; }, 1500);
+  } catch(e) {}
+}
+
+function exportCsv() {
+  if (!lastMetrics.grossOrderRev) return;
+  const m = lastMetrics;
+  const csvRows = [
+    ['Metric', 'Value', 'Unit/Notes'],
+    ['Gross Order Revenue', m.grossOrderRev.toFixed(2), m.curr],
+    ['VAT / Sales Tax', m.vatExtracted.toFixed(2), `${m.vatRate}%`],
+    ['Net Ex-Tax Revenue', m.netExTaxRev.toFixed(2), m.curr],
+    ['Platform Fees', m.totalFees.toFixed(2), m.curr],
+    ['Total COGS & Shipping', m.totalCogs.toFixed(2), m.curr],
+    ['Refund Buffer', m.refundLoss.toFixed(2), m.curr],
+    ['Contribution Margin (Pre-Ads)', m.contribMarginBeforeAds.toFixed(2), `${m.contribMarginPct.toFixed(1)}%`],
+    ['Break-Even ROAS', m.beRoas > 0 ? m.beRoas.toFixed(2) : 'N/A', 'Multiple'],
+    ['Break-Even CPA', m.beCpa.toFixed(2), m.curr],
+    ['Current Ad CPA', m.adSpend.toFixed(2), m.curr],
+    ['Net Profit per Unit', m.netProfitUnit.toFixed(2), `${m.netMarginPct.toFixed(1)}%`],
+    ['Monthly Order Volume', m.orderVolume, 'orders'],
+    ['Monthly Net Profit', m.monthlyNet.toFixed(2), m.curr]
+  ];
+
+  const csvContent = csvRows.map(e => e.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pulsescout_ecom_margin_roas_${Date.now()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+applyPreset();
+
+async function subLead(ev,src){
+  ev.preventDefault();
+  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
+  msg.textContent='Unlocking...';
+  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
+  try{
+    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
+    const d=await r.json();
+    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
+  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
+  return false;
+}
+</script>
+</body>
+</html>

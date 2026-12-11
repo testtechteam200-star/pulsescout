@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline CSV Cleaner, Deduplicator &amp; JSON/Markdown Converter | PulseScout AI</title>
+<meta name="description" content="Clean messy Shopify, Excel, or B2B lead CSV files locally in your browser. Deduplicate by any column, trim whitespace, normalize emails, and export clean CSV, JSON, or Markdown.">
+<link rel="canonical" href="https://pulsescout.eu/csv-cleaner-deduplicator.html">
+<meta property="og:url" content="https://pulsescout.eu/csv-cleaner-deduplicator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offline CSV Cleaner &amp; Deduplicator | PulseScout AI">
+<meta property="og:description" content="100% client-side CSV deduplicator, whitespace cleaner, and JSON/Markdown table converter. Zero files leave your browser.">
+<meta property="og:image" content="https://pulsescout.eu/preview.png">
+<style>
+  :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .nav { max-width:1040px; margin:0 auto; padding:16px 20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; border-bottom:1px solid #1e293b; }
+  .nav a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; padding:6px 12px; border-radius:8px; background:#111827; border:1px solid #1f2937; }
+  .nav a.active, .nav a:hover { color:var(--accent); border-color:var(--accent); }
+  .wrap { max-width:1020px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:clamp(24px, 4vw, 38px); margin:0 0 10px; text-align:center; }
+  .sub { color:var(--muted); text-align:center; max-width:720px; margin:0 auto 28px; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:22px; }
+  .card { background:var(--card); border:1px solid #1f2937; border-radius:16px; padding:22px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-top:10px; font-weight:600; }
+  input[type="text"], input[type="email"], select, textarea { width:100%; padding:10px 11px; margin-top:5px; border-radius:8px; border:1px solid #334155; background:#0b0f19; color:#fff; font-size:14px; font-family:inherit; }
+  textarea { min-height:200px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; resize:vertical; white-space:pre; overflow-x:auto; }
+  .checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; margin-top:12px; font-size:13px; color:#cbd5e1; }
+  .checks label { display:flex; align-items:center; gap:7px; margin-top:0; font-weight:500; cursor:pointer; color:#cbd5e1; }
+  .checks input { width:auto; margin:0; accent-color:var(--accent); }
+  .res-box { margin-top:14px; padding:14px; border-radius:10px; background:#0b0f19; border:1px solid #1e293b; font-size:13.5px; }
+  .row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #1f2937; gap:10px; }
+  .row:last-child { border-bottom:none; }
+  .cta { margin-top:26px; text-align:center; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .btn { padding:12px 18px; border-radius:12px; font-weight:700; text-decoration:none; font-size:14px; display:inline-block; border:none; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#052e16; }
+  .btn-sec { background:var(--blue); color:#082f49; }
+  .btn-amber { background:var(--amber); color:#1c1917; }
+  .btn-ghost { background:#131b2e; color:var(--text); border:1px solid #334155; padding:7px 11px; font-size:12.5px; border-radius:8px; cursor:pointer; font-weight:600; }
+  .toolbar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  footer { text-align:center; padding:24px 16px; color:#64748b; font-size:13px; border-top:1px solid #111827; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="./">🎯 Position Size</a>
+    <a href="liquidation-calculator.html">⚡ Liquidation &amp; Fees</a>
+    <a href="dca-simulator.html">📊 DCA Simulator</a>
+    <a href="flip-profit-calculator.html">🔥 Flip Profit</a>
+    <a href="rsi-cheat-sheet.html">📈 4H RSI &amp; R:R</a>
+    <a href="ai-markdown-token-calculator.html">🧹 AI Markdown &amp; Tokens</a>
+    <a class="active" href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
+    <a href="ecom-margin-roas-calculator.html">🛍️ Ecom Margin &amp; ROAS</a>
+    <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
+    <a href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
+  </nav>
+
+  <main class="wrap">
+    <h1>🧼 Offline CSV Cleaner, Deduplicator &amp; JSON/Markdown Converter</h1>
+    <p class="sub">Fix messy Shopify exports, Excel tables, and B2B lead lists in seconds. Deduplicate by any column, trim whitespace, and export clean CSV, JSON, or Markdown — 100% locally in your browser.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;color:var(--blue);">1. Paste CSV / TSV or Load Local File</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <label class="btn-ghost" style="margin-top:0;">
+              📂 Upload CSV
+              <input id="fileIn" type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadFile(event)">
+            </label>
+            <button type="button" class="btn-ghost" onclick="loadSample()">Load Sample</button>
+          </div>
+        </div>
+        <textarea id="rawCsv" oninput="processCsv()" placeholder="Paste CSV, semicolon CSV, or tab-separated data here..."></textarea>
+
+        <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:130px;">
+            <label>Delimiter</label>
+            <select id="delimSel" onchange="processCsv()">
+              <option value="auto">Auto-Detect (, ; Tab)</option>
+              <option value=",">Comma (,)</option>
+              <option value=";">Semicolon (;)</option>
+              <option value="&#9;">Tab (\t)</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:150px;">
+            <label>Deduplicate By</label>
+            <select id="dedupeCol" onchange="processCsv()">
+              <option value="__ALL__">Entire Row</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input id="optHeader" type="checkbox" checked onchange="processCsv()"> First row is header</label>
+          <label><input id="optTrim" type="checkbox" checked onchange="processCsv()"> Trim &amp; collapse spaces</label>
+          <label><input id="optDropEmpty" type="checkbox" checked onchange="processCsv()"> Drop blank rows</label>
+          <label><input id="optLowerEmail" type="checkbox" checked onchange="processCsv()"> Lowercase emails</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;color:var(--accent);">2. Clean Output</h3>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <select id="outFmt" onchange="processCsv()" style="width:auto;margin-top:0;padding:6px 10px;font-size:12.5px;">
+              <option value="csv">Clean CSV</option>
+              <option value="json">JSON Array</option>
+              <option value="md">Markdown Table</option>
+            </select>
+            <button type="button" id="copyBtn" class="btn-ghost" onclick="copyOut()">Copy</button>
+            <button type="button" class="btn-ghost" onclick="downloadOut()">Download</button>
+          </div>
+        </div>
+        <textarea id="outBox" readonly placeholder="Clean deduplicated output appears here..."></textarea>
+        <div id="statsBox" class="res-box"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-sec" href="https://rapidapi.com/IvanPtrov/api/disposable-email-mx-and-b2b-lead-verifier">🔌 Verify Cleaned Emails via B2B MX API (100 Free/mo)</a>
+      <a class="btn btn-primary" href="https://t.me/PulseScoutAI_bot">🤖 Launch @PulseScoutAI_bot</a>
+      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Standalone Toolkits</a>
+    </div>
+
+    <div class="card" style="margin-top:24px;border-color:#065f46;">
+      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Get the Free Offline Toolkit &amp; Weekly Automation Notes</h3>
+      <form onsubmit="return subLead(event,'csv-cleaner')" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="subEmail" type="email" required placeholder="you@domain.com" style="flex:1;min-width:200px;margin-top:0;">
+        <button type="submit" class="btn btn-primary">Unlock Free Kit →</button>
+      </form>
+      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
+    </div>
+  </main>
+
+  <footer>PulseScout AI • 100% Client-Side CSV Cleaner &amp; Deduplicator. Your spreadsheets never leave your browser.</footer>
+
+<script>
+const SAMPLE_CSV = `Name , Email , Plan , Order_Total
+"Alice, M." ,  ALICE@Example.com , Pro , 49.00
+Bob Smith , bob@shopify-demo.io , Starter , 19.00
+"Alice, M." , alice@example.com , Pro , 49.00
+   ,   ,   ,
+Carla Gomez ,  carla@agency.co  ,  Pro  , 49.00
+Bob Smith , BOB@SHOPIFY-DEMO.IO , Starter , 19.00`;
+
+function detectDelimiter(text){
+  const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0).slice(0, 6);
+  const sample = lines.join('\n');
+  const candidates = [',', ';', '\t'];
+  let best = ',', bestScore = -1;
+  for(const d of candidates){
+    let count = 0, inQ = false;
+    for(let i = 0; i < sample.length; i++){
+      const ch = sample[i];
+      if(ch === '"') inQ = !inQ;
+      else if(!inQ && ch === d) count++;
+    }
+    if(count > bestScore){ bestScore = count; best = d; }
+  }
+  return bestScore > 0 ? best : ',';
+}
+
+function parseCSV(text, delim){
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if(inQ){
+      if(ch === '"'){
+        if(text[i + 1] === '"'){ field += '"'; i++; }
+        else { inQ = false; }
+      } else {
+        field += ch;
+      }
+    } else {
+      if(ch === '"' && field.length === 0){
+        inQ = true;
+      } else if(ch === delim){
+        row.push(field);
+        field = '';
+      } else if(ch === '\r'){
+        if(text[i + 1] === '\n') i++;
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = '';
+      } else if(ch === '\n'){
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = '';
+      } else {
+        field += ch;
+      }
+    }
+  }
+  if(field.length > 0 || row.length > 0){
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function csvCell(val, delim){
+  const s = String(val ?? '');
+  if(s.includes('"') || s.includes(delim) || s.includes('\n') || s.includes('\r')){
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function mdCell(val){
+  return String(val ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
+function isEmailLike(s){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+}
+
+function syncColOptions(headers, colCount){
+  const sel = document.getElementById('dedupeCol');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  const optAll = document.createElement('option');
+  optAll.value = '__ALL__';
+  optAll.textContent = 'Entire Row';
+  sel.appendChild(optAll);
+  for(let i = 0; i < colCount; i++){
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = headers[i] ? `Col ${i + 1}: ${headers[i]}` : `Column ${i + 1}`;
+    sel.appendChild(opt);
+  }
+  if(prev === '__ALL__' || (Number(prev) >= 0 && Number(prev) < colCount)){
+    sel.value = prev;
+  } else {
+    const emailIdx = headers.findIndex(h => /email|e-mail|mail/i.test(h));
+    sel.value = emailIdx >= 0 ? String(emailIdx) : '__ALL__';
+  }
+}
+
+function processCsv(){
+  const raw = document.getElementById('rawCsv').value || '';
+  const delimChoice = document.getElementById('delimSel').value;
+  const hasHeader = document.getElementById('optHeader').checked;
+  const doTrim = document.getElementById('optTrim').checked;
+  const dropEmpty = document.getElementById('optDropEmpty').checked;
+  const lowerEmail = document.getElementById('optLowerEmail').checked;
+  const outFmt = document.getElementById('outFmt').value;
+
+  if(!raw.trim()){
+    document.getElementById('outBox').value = '';
+    document.getElementById('statsBox').innerHTML = '<div class="row"><span>Status</span><b>Paste CSV data or upload a local file to begin.</b></div>';
+    return;
+  }
+
+  const delim = delimChoice === 'auto' ? detectDelimiter(raw) : delimChoice;
+  const parsed = parseCSV(raw, delim);
+  if(!parsed.length){
+    document.getElementById('outBox').value = '';
+    return;
+  }
+
+  const colCount = Math.max(...parsed.map(r => r.length), 1);
+  const normRow = (r) => {
+    const out = [];
+    for(let i = 0; i < colCount; i++){
+      let cell = r[i] ?? '';
+      if(doTrim) cell = cell.replace(/\s+/g, ' ').trim();
+      if(lowerEmail && isEmailLike(cell)) cell = cell.toLowerCase();
+      out.push(cell);
+    }
+    return out;
+  };
+
+  let headerRow = null;
+  let dataRows = parsed;
+  if(hasHeader){
+    headerRow = normRow(parsed[0]).map((h, i) => h || `col_${i + 1}`);
+    dataRows = parsed.slice(1);
+  } else {
+    headerRow = Array.from({length: colCount}, (_, i) => `col_${i + 1}`);
+  }
+
+  syncColOptions(hasHeader ? headerRow : [], colCount);
+  const dedupeKey = document.getElementById('dedupeCol').value;
+
+  let emptyDropped = 0, dupesDropped = 0;
+  const seen = new Set();
+  const cleanRows = [];
+  for(const rawR of dataRows){
+    const r = normRow(rawR);
+    const isEmpty = r.every(c => c === '');
+    if(dropEmpty && isEmpty){
+      emptyDropped++;
+      continue;
+    }
+    let keyStr = '';
+    if(dedupeKey === '__ALL__'){
+      keyStr = r.map(c => c.toLowerCase()).join('\x1f');
+    } else {
+      const idx = Number(dedupeKey);
+      keyStr = (r[idx] ?? '').toLowerCase();
+    }
+    if(keyStr !== '' && seen.has(keyStr)){
+      dupesDropped++;
+      continue;
+    }
+    if(keyStr !== '' || dedupeKey === '__ALL__'){
+      if(dedupeKey === '__ALL__' && seen.has(keyStr)){
+        dupesDropped++;
+        continue;
+      }
+      seen.add(keyStr);
+    }
+    cleanRows.push(r);
+  }
+
+  let outText = '';
+  const outDelim = delim === '\t' ? ',' : delim;
+  if(outFmt === 'csv'){
+    const allOut = hasHeader ? [headerRow, ...cleanRows] : cleanRows;
+    outText = allOut.map(r => r.map(c => csvCell(c, outDelim)).join(outDelim)).join('\n');
+  } else if(outFmt === 'json'){
+    const objs = cleanRows.map(r => {
+      const o = {};
+      for(let i = 0; i < colCount; i++) o[headerRow[i]] = r[i];
+      return o;
+    });
+    outText = JSON.stringify(objs, null, 2);
+  } else {
+    const mdHead = '| ' + headerRow.map(mdCell).join(' | ') + ' |';
+    const mdSep = '| ' + headerRow.map(() => '---').join(' | ') + ' |';
+    const mdBody = cleanRows.map(r => '| ' + r.map(mdCell).join(' | ') + ' |');
+    outText = [mdHead, mdSep, ...mdBody].join('\n');
+  }
+
+  document.getElementById('outBox').value = outText;
+  const inputCount = dataRows.length;
+  const totalRemoved = emptyDropped + dupesDropped;
+  const pct = inputCount > 0 ? ((totalRemoved / inputCount) * 100) : 0;
+  const delimName = delim === '\t' ? 'Tab (\\t)' : (delim === ';' ? 'Semicolon (;)' : 'Comma (,)');
+  document.getElementById('statsBox').innerHTML =
+    `<div class="row"><span>Data Rows (Input -> Clean)</span><b>${inputCount} -> ${cleanRows.length} rows</b></div>`+
+    `<div class="row"><span>Duplicates Removed</span><b style="color:var(--accent);">${dupesDropped} rows</b></div>`+
+    `<div class="row"><span>Blank Rows Removed</span><b>${emptyDropped} rows</b></div>`+
+    `<div class="row"><span>Total Reduction</span><b style="color:var(--amber);">${pct.toFixed(1)}% (${totalRemoved} rows)</b></div>`+
+    `<div class="row"><span>Detected Delimiter &amp; Columns</span><b>${delimName} • ${colCount} cols</b></div>`;
+}
+
+function loadFile(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('rawCsv').value = String(reader.result || '');
+    processCsv();
+  };
+  reader.readAsText(file);
+}
+
+function loadSample(){
+  document.getElementById('rawCsv').value = SAMPLE_CSV;
+  processCsv();
+}
+
+async function copyOut(){
+  const txt = document.getElementById('outBox').value;
+  if(!txt) return;
+  try{
+    await navigator.clipboard.writeText(txt);
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+  }catch(e){}
+}
+
+function downloadOut(){
+  const txt = document.getElementById('outBox').value;
+  if(!txt) return;
+  const fmt = document.getElementById('outFmt').value;
+  const ext = fmt === 'json' ? 'json' : (fmt === 'md' ? 'md' : 'csv');
+  const mime = fmt === 'json' ? 'application/json' : 'text/plain;charset=utf-8';
+  const blob = new Blob([txt], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pulsescout_cleaned.${ext}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+loadSample();
+
+async function subLead(ev,src){
+  ev.preventDefault();
+  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
+  msg.textContent='Unlocking...';
+  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
+  try{
+    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
+    const d=await r.json();
+    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
+  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
+  return false;
+}
+</script>
+</body>
+</html>
