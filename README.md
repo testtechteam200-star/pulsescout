@@ -1,16 +1,18 @@
-# ⚡ PulseScout AI — Autonomous 4H Quant RSI Radar & DealSniper
+# PulseScout AI — free browser calculators
 
-🌐 **Live Web Calculator & Hub:** [https://testtechteam200-star.github.io/pulsescout/](https://testtechteam200-star.github.io/pulsescout/)
+🌐 **Site:** [https://pulsescout.eu/](https://pulsescout.eu/) · mirror: [https://testtechteam200-star.github.io/pulsescout/](https://testtechteam200-star.github.io/pulsescout/)
 
-PulseScout AI is a lightweight 24/7 radar combining two automated engines:
-1. **4H Crypto & US Equity Momentum Scanner:** Computes live `RSI(14)`, `SMA-20` trend bias, and `Stop-Loss / Take-Profit` reference levels across `BTC`, `ETH`, `SOL`, `SPY`, `NVDA`, and `QQQ`.
-2. **Autonomous DealSniper:** Polls verified PC gaming and software feeds every 30 minutes for massive `75%–95% OFF` price drops.
+Nine small tools that run entirely in the browser. No sign-up and no tracking; nothing you type is sent to a server.
 
-## 🚀 Live Access & Free Tools
-- **Interactive Telegram Bot:** [@PulseScoutAI_bot](https://t.me/PulseScoutAI_bot) *(Invite 3 friends = 7 days of VIP alerts unlocked automatically)*
-- **24/7 Public Feed Channel:** [@PulseScoutDeals](https://t.me/PulseScoutDeals)
-- **Free Offline HTML5 Position Risk Calculator ($0+):** [Download on Gumroad](https://techteamster5.gumroad.com/l/rpiey)
-- **Standalone Self-Hosted Python & HTML5 Toolkits:** [PulseScout Official Store](https://techteamster5.gumroad.com)
+- [Position size & stop-loss risk](https://pulsescout.eu/)
+- [Liquidation price & fee break-even](https://pulsescout.eu/liquidation-calculator.html)
+- [DCA vs. lump-sum simulator](https://pulsescout.eu/dca-simulator.html)
+- [Flip net profit](https://pulsescout.eu/flip-profit-calculator.html)
+- [4H RSI cheat sheet & R:R expectancy](https://pulsescout.eu/rsi-cheat-sheet.html)
+- [HTML to Markdown & token estimate](https://pulsescout.eu/ai-markdown-token-calculator.html)
+- [CSV cleaner & deduplicator](https://pulsescout.eu/csv-cleaner-deduplicator.html)
+- [E-commerce margin & break-even ROAS](https://pulsescout.eu/ecom-margin-roas-calculator.html)
+- [EU VAT reverse charge, IBAN & Bulgarian EIK check](https://pulsescout.eu/eu-vat-iban-calculator.html)
 
 ---
-*Educational analytics and deal automation only. Not financial advice.*
+*Educational use only. Not financial advice.*

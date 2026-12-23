@@ -137,7 +137,7 @@
 
   function refreshLabels() {
     var cfg = state.config || {};
-    if (state.els.brand) state.els.brand.textContent = cfg.brand_name || "AI Assistant";
+    if (state.els.brand) state.els.brand.textContent = cfg.brand_name || "FAQ Assistant";
     if (state.els.tag) state.els.tag.textContent = cfg.tagline || "";
     if (state.els.langBtn) state.els.langBtn.textContent = state.lang === "en" ? "BG" : "EN";
     if (state.els.launcherText) state.els.launcherText.textContent = t("launcher");

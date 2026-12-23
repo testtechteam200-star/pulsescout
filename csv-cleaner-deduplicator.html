@@ -53,7 +53,6 @@
     <a class="active" href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
     <a href="ecom-margin-roas-calculator.html">🛍️ Ecom Margin &amp; ROAS</a>
     <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
-    <a href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
   </nav>
 
   <main class="wrap">
@@ -118,20 +117,6 @@
       </div>
     </div>
 
-    <div class="cta">
-      <a class="btn btn-sec" href="https://rapidapi.com/IvanPtrov/api/disposable-email-mx-and-b2b-lead-verifier">🔌 Verify Cleaned Emails via B2B MX API (100 Free/mo)</a>
-      <a class="btn btn-primary" href="https://t.me/PulseScoutAI_bot">🤖 Launch @PulseScoutAI_bot</a>
-      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Standalone Toolkits</a>
-    </div>
-
-    <div class="card" style="margin-top:24px;border-color:#065f46;">
-      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Get the Free Offline Toolkit &amp; Weekly Automation Notes</h3>
-      <form onsubmit="return subLead(event,'csv-cleaner')" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <input id="subEmail" type="email" required placeholder="you@domain.com" style="flex:1;min-width:200px;margin-top:0;">
-        <button type="submit" class="btn btn-primary">Unlock Free Kit →</button>
-      </form>
-      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
-    </div>
   </main>
 
   <footer>PulseScout AI • 100% Client-Side CSV Cleaner &amp; Deduplicator. Your spreadsheets never leave your browser.</footer>
@@ -396,18 +381,6 @@ function downloadOut(){
 
 loadSample();
 
-async function subLead(ev,src){
-  ev.preventDefault();
-  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
-  msg.textContent='Unlocking...';
-  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
-  try{
-    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
-    const d=await r.json();
-    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
-  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
-  return false;
-}
 </script>
 </body>
 </html>

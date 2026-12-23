@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Done-For-You 24/7 AI Chatbot Widget for Clinics, Hotels &amp; Stores | PulseScout AI</title>
-<meta name="description" content="Install a 24/7 bilingual (BG/EN) AI Chatbot &amp; Lead Capture Widget on your clinic, boutique hotel, or online store in 1 line of code. Instant Telegram &amp; email lead alerts.">
+<title>24/7 FAQ Chat Widget for Clinics, Hotels &amp; Stores | PulseScout AI</title>
+<meta name="description" content="A bilingual (BG/EN) FAQ chat widget for clinics, hotels and online stores: it answers visitor questions from a list of prepared answers. New installs are paused.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://pulsescout.eu/ai-chatbot-widget.html">
 <meta property="og:url" content="https://pulsescout.eu/ai-chatbot-widget.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Done-For-You 24/7 AI Chatbot Widget | PulseScout AI">
-<meta property="og:description" content="Convert after-hours visitors into booked appointments &amp; direct leads with a 1-line Shadow DOM AI Chatbot Widget.">
+<meta property="og:title" content="24/7 FAQ Chat Widget | PulseScout AI">
+<meta property="og:description" content="A 1-line Shadow DOM chat widget that answers visitor questions from a list of prepared answers.">
 <meta property="og:image" content="https://pulsescout.eu/preview.png">
 <style>
   :root { --bg:#080c14; --card:#111827; --accent:#10b981; --amber:#f59e0b; --blue:#38bdf8; --text:#f8fafc; --muted:#94a3b8; }
@@ -58,15 +59,15 @@
     <a href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
     <a href="ecom-margin-roas-calculator.html">🛒 E-Com Margin &amp; ROAS</a>
     <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
-    <a class="active" href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
+    <a class="active" href="ai-chatbot-widget.html">💬 FAQ Chat Widget</a>
   </nav>
 
   <main class="wrap">
     <div class="center">
-      <span class="badge">DONE-FOR-YOU B2B AI WIDGET • BG &amp; EN</span>
+      <span class="badge">B2B FAQ CHAT WIDGET • BG &amp; EN • NEW INSTALLS PAUSED</span>
     </div>
-    <h1>🤖 24/7 AI Chatbot &amp; Lead Widget for Clinics, Hotels &amp; Online Stores</h1>
-    <p class="sub">Stop losing after-hours bookings and repetitive FAQ messages. We train a fast, bilingual (BG/EN) AI assistant on your prices and policies, install it with 1 line of code, and send every captured lead straight to your Telegram &amp; email.</p>
+    <h1>💬 24/7 FAQ Chat Widget for Clinics, Hotels &amp; Online Stores</h1>
+    <p class="sub">A bilingual (BG/EN) FAQ assistant for repetitive questions about prices and policies. It matches keywords in the visitor's question against a list of prepared answers; it is not a generative AI model. It installs with 1 line of code and can pass a visitor's contact request on to the business.</p>
 
     <section class="card">
       <h3 style="margin:0 0 6px;text-align:center;color:var(--accent);">Live Interactive Demo — Test All 3 Industries Right Now</h3>
@@ -127,30 +128,14 @@
       </div>
     </div>
 
-    <h2>🚀 Request a Free 48h Demo for Your Website</h2>
+    <h2>⏸️ New Installs Are Paused</h2>
     <section class="card" style="max-width:680px;margin:0 auto;">
-      <p style="margin:0 0 10px;font-size:14px;color:var(--muted);">Send us your website URL and contact. We will build a live interactive demo trained on your real services and prices within 48 hours — zero obligation.</p>
-      <form id="b2bLeadForm" onsubmit="submitB2BLead(event)">
-        <label for="b2bName">Your Name / Business Name *</label>
-        <input id="b2bName" type="text" required maxlength="80" placeholder="e.g. Dr. Petrov — Clinic VitaDent">
-
-        <label for="b2bContact">Phone, Viber, or Business Email *</label>
-        <input id="b2bContact" type="text" required minlength="5" maxlength="120" placeholder="e.g. +359 888 123 456 or office@domain.bg">
-
-        <label for="b2bNote">Website URL &amp; Industry</label>
-        <textarea id="b2bNote" maxlength="400" placeholder="e.g. https://myclinic.bg — Dental clinic, want BG/EN FAQ + appointment requests"></textarea>
-
-        <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <button type="submit" id="b2bSubmitBtn" class="btn btn-primary">Request Free 48h Demo</button>
-          <a class="btn btn-ghost" href="https://t.me/PulseScoutAI_bot">💬 Ask on Telegram</a>
-        </div>
-        <div id="b2bStatus" class="status-msg"></div>
-      </form>
+      <p style="margin:0;font-size:14px;color:var(--muted);text-align:center;">We are not taking new demo or installation requests at the moment, so this page has no contact form. The live demo above keeps working.</p>
     </section>
   </main>
 
   <footer>
-    PulseScout AI • Done-For-You B2B AI Automation &amp; Free Web Utilities • <a href="./" style="color:#94a3b8;">Home</a>
+    PulseScout AI • Free Web Utilities • <a href="./" style="color:#94a3b8;">Home</a>
   </footer>
 
   <script src="widget/pulsescout-chat.js" data-client="demo-clinic" data-lang="bg"></script>
@@ -185,59 +170,6 @@
         btn.textContent = "✓ Copied!";
         setTimeout(function () { btn.textContent = "Copy Embed Code"; }, 1800);
       });
-    }
-
-    function submitB2BLead(e) {
-      e.preventDefault();
-      var name = document.getElementById("b2bName").value.trim();
-      var contact = document.getElementById("b2bContact").value.trim();
-      var note = document.getElementById("b2bNote").value.trim();
-      var status = document.getElementById("b2bStatus");
-      var btn = document.getElementById("b2bSubmitBtn");
-      var api = (window.location.hostname === "pulsescout.eu" || window.location.hostname === "www.pulsescout.eu")
-        ? window.location.origin
-        : "https://pulsescout.eu";
-
-      if (!name || contact.length < 5) {
-        status.style.color = "#f87171";
-        status.textContent = "Please enter your name and a valid phone or email.";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-      status.textContent = "";
-
-      fetch(api + "/public/widget/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          client_id: "pulsescout-b2b-sales",
-          name: name,
-          contact: contact,
-          note: note,
-          page_url: window.location.href
-        })
-      })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
-        .then(function (res) {
-          if (res.ok && res.data && res.data.ok) {
-            status.style.color = "#10b981";
-            status.textContent = "✓ Request received! We will prepare your free 48h demo and contact you shortly.";
-            document.getElementById("b2bLeadForm").reset();
-          } else {
-            status.style.color = "#f87171";
-            status.textContent = (res.data && res.data.error) || "Submission failed. Please try again.";
-          }
-        })
-        .catch(function () {
-          status.style.color = "#f87171";
-          status.textContent = "Network error. Please try again or reach us on Telegram.";
-        })
-        .finally(function () {
-          btn.disabled = false;
-          btn.textContent = "Request Free 48h Demo";
-        });
     }
   </script>
 </body>

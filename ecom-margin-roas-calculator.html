@@ -68,7 +68,6 @@
     <a href="csv-cleaner-deduplicator.html">🧼 CSV Cleaner</a>
     <a class="active" href="ecom-margin-roas-calculator.html">🛍️ Ecom Margin &amp; ROAS</a>
     <a href="eu-vat-iban-calculator.html">🇪🇺 EU VAT &amp; IBAN</a>
-    <a href="ai-chatbot-widget.html">🤖 AI Chat Widget</a>
   </nav>
 
   <main class="wrap">
@@ -261,21 +260,8 @@
     <!-- Related Cross-CTAs -->
     <div class="cta">
       <a class="btn btn-sec" href="csv-cleaner-deduplicator.html">🧼 Clean Messy Shopify &amp; Lead CSVs</a>
-      <a class="btn btn-primary" href="ai-chatbot-widget.html">🤖 AI Chatbot Widget for Ecom</a>
-      <a class="btn btn-amber" href="https://techteamster5.gumroad.com">🛍️ Download Ecom Toolkits</a>
-      <a class="btn btn-ghost" href="https://t.me/PulseScoutAI_bot">⚡ PulseScout AI Alerts</a>
     </div>
 
-    <!-- Brevo Lead Magnet Box -->
-    <div class="card" style="margin-top:28px;border-color:#065f46;">
-      <h3 style="margin-top:0;color:var(--accent);font-size:17px;">📩 Download the Free E-Commerce Margin Spreadsheet &amp; ROAS Guide</h3>
-      <p style="margin:4px 0 14px;color:var(--muted);font-size:13.5px;">Get our battle-tested Google Sheets margin workbook with multi-currency support, Etsy ad estimators, and weekly B2B automation cheat sheets.</p>
-      <form onsubmit="return subLead(event,'ecom-margin-roas')" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <input id="subEmail" type="email" required placeholder="founder@yourstore.com" style="flex:1;min-width:200px;margin-top:0;">
-        <button type="submit" class="btn btn-primary">Get Free Ecom Kit →</button>
-      </form>
-      <div id="subMsg" style="margin-top:8px;font-size:13px;color:var(--blue);"></div>
-    </div>
   </main>
 
   <footer>PulseScout AI • 100% Client-Side E-Commerce Calculator. Zero financial data ever leaves your device.</footer>
@@ -501,18 +487,6 @@ function exportCsv() {
 
 applyPreset();
 
-async function subLead(ev,src){
-  ev.preventDefault();
-  const el=document.getElementById('subEmail'),msg=document.getElementById('subMsg');
-  msg.textContent='Unlocking...';
-  const subEndpoint=location.hostname.endsWith('pulsescout.eu')?'/public/subscribe':'https://92-5-11-86.sslip.io/public/subscribe';
-  try{
-    const r=await fetch(subEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:el.value.trim(),source:src})});
-    const d=await r.json();
-    msg.innerHTML=(r.ok&&d.ok)?`✅ ${d.message} <a href="${d.gift_url}" style="color:var(--amber);font-weight:700;">Download Free Kit →</a>`:(d.detail||'Check email.');
-  }catch(e){msg.innerHTML='<a href="https://techteamster5.gumroad.com/l/rpiey" style="color:var(--amber);">Download Free Kit →</a>';}
-  return false;
-}
 </script>
 </body>
 </html>
